@@ -5,11 +5,8 @@ local function delta_rev()
   local change_id = context.change_id()
   assert(change_id and change_id ~= "", "No revision selected")
 
-  local cmd = string.format(
-    "jj show %q %s | delta --paging=always",
-    change_id,
-    JJ_DELTA_OPTS
-  )
+  local cmd =
+    string.format("jj show %q %s | delta tui", change_id, JJ_DELTA_OPTS)
   exec_shell(cmd)
 end
 
@@ -21,7 +18,7 @@ local function delta_file()
   assert(file and file ~= "", "No file selected")
 
   local cmd = string.format(
-    "jj diff -r %q %q %s | delta --paging=always",
+    "jj diff -r %q %q %s | delta tui",
     change_id,
     file,
     JJ_DELTA_OPTS
@@ -34,7 +31,7 @@ local function delta_evolog()
   assert(commit_id and commit_id ~= "", "No revision selected")
 
   local cmd = string.format(
-    "jj evolog -r %q -n 1 -G %s | delta --paging=always",
+    "jj evolog -r %q -n 1 -G %s | delta tui",
     commit_id,
     JJ_DELTA_OPTS
   )
