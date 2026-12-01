@@ -72,14 +72,6 @@ return {
             and vim.bo[buf].buftype ~= "terminal"
             and vim.bo[buf].ft ~= "help"
         end,
-
-        update_events = {
-          global = {
-            -- Defaults
-            "DirChanged",
-            "VimResized",
-          },
-        },
       },
 
       icons = {
