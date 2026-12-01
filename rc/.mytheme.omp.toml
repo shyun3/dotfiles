@@ -1,0 +1,104 @@
+console_title_template = "{{.UserName}}@{{.HostName}}:{{.PWD}}"
+version = 3
+
+[upgrade]
+source = "cdn"
+interval = "168h"
+auto = false
+notice = false
+
+[[blocks]]
+type = "prompt"
+alignment = "left"
+
+[[blocks.segments]]
+template = "⠀⠀"
+foreground = "#100e23"
+powerline_symbol = ""
+background = "#ffe9aa"
+type = "root"
+style = "powerline"
+
+[[blocks.segments]]
+template = "⠀{{ .Icon }}⠀"
+foreground = "#100e23"
+powerline_symbol = ""
+background = "#ffffff"
+type = "os"
+style = "powerline"
+
+[[blocks.segments]]
+template = "⠀{{ .Path }}⠀"
+foreground = "#100e23"
+powerline_symbol = ""
+background = "#91ddff"
+type = "path"
+style = "powerline"
+
+[blocks.segments.options]
+folder_icon = ""
+style = "full"
+
+[[blocks.segments]]
+template = "⠀{{ .HEAD }}⠀"
+foreground = "#193549"
+powerline_symbol = ""
+background = "#95ffa4"
+type = "git"
+style = "powerline"
+
+[[blocks.segments]]
+template = "⠀ {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}⠀"
+foreground = "#100e23"
+powerline_symbol = ""
+background = "#906cff"
+type = "python"
+style = "powerline"
+
+[blocks.segments.options]
+cache_duration = "none"
+
+[[blocks.segments]]
+template = "⠀⠀"
+foreground = "#ffffff"
+powerline_symbol = ""
+background = "#ff8080"
+type = "status"
+style = "powerline"
+
+[[blocks]]
+type = "prompt"
+alignment = "right"
+
+[[blocks.segments]]
+template = "⠀ {{ .FormattedMs }}⠀"
+foreground = "#ffffff"
+powerline_symbol = ""
+background = "#8800dd"
+type = "executiontime"
+style = "powerline"
+invert_powerline = true
+
+[blocks.segments.options]
+style = "round"
+threshold = 1000
+
+[[blocks.segments]]
+template = "⠀  {{ .CurrentDate | date .Format }}⠀"
+foreground = "#fff"
+powerline_symbol = ""
+background = "#003543"
+type = "time"
+style = "powerline"
+invert_powerline = true
+
+[[blocks]]
+type = "prompt"
+alignment = "left"
+newline = true
+
+[[blocks.segments]]
+template = "❯⠀"
+foreground = "#007ACC"
+type = "text"
+style = "plain"

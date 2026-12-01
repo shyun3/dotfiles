@@ -28,7 +28,7 @@ if (Check-Command mise)
 
 if (Check-Command oh-my-posh)
 {
-    oh-my-posh init pwsh --config ~/.mytheme.omp.json | Invoke-Expression
+    oh-my-posh init pwsh --config ~/.mytheme.omp.toml | Invoke-Expression
 }
 
 #######################################################################
