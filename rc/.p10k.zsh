@@ -1917,7 +1917,7 @@
     # If local branch name or tag is at most 32 characters long, show it in full.
     # Otherwise show the first 12 … the last 12.
     local at=${(V)branch}
-    (( $#at > 32 )) && at[13,-13]="…"
+    (( $#at > 32 )) && ${at[13,-13]}="…"
     display+="${at//\%/%%}"  # escape %
 
     # ›42 if beyond the local bookmark
