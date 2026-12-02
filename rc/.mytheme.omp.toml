@@ -54,6 +54,26 @@ style = "powerline"
 
 [blocks.segments.options]
 commit_icon = "\uF417 "  # Same as default, but with space at end
+disable_with_jj = true
+
+[[blocks.segments]]
+type = "jujutsu"
+foreground = "#193549"
+background = "darkGray"  # While loading
+background_templates = [
+  "{{ if .Working.Changed }}#ffeb3b{{ else }}#95ffa4{{ end }}",
+]
+powerline_symbol = ""
+style = "powerline"
+
+# Note that `.AheadCount` was omitted since it includes empty commits
+template = """
+{{ if .ClosestBookmarks }}  {{ .ClosestBookmarks }}\
+{{ else }}  {{ .ChangeID }}{{ end }}\
+{{ if .Working.Changed }}  {{ .Working.String }}{{ end }} """
+
+[blocks.segments.options]
+ignore_working_copy = false
 
 [[blocks.segments]]
 template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} "
