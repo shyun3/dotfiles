@@ -1,15 +1,23 @@
+#:tombi schema.strict = false
+
 console_title_template = "{{.UserName}}@{{.HostName}}:{{.PWD}}"
-version = 3
+shell_integration = true
+streaming = 100
+version = 4
 
 [upgrade]
 source = "cdn"
 interval = "168h"
 auto = false
-notice = false
+notice = true
 
 [[blocks]]
 type = "prompt"
 alignment = "left"
+
+# Note that spaces found at the start and end of templates below may actually
+# be U+2800. See the following for details:
+# https://ohmyposh.dev/docs/faq#windows-terminal-unexpected-space-between-segmentstext
 
 [[blocks.segments]]
 template = "⠀⠀"
