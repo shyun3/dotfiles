@@ -68,6 +68,9 @@ function prompt {
 
 #####################################################################
 
+# Accept only one word of the given prediction
+Set-PSReadLineKeyHandler -Chord "Ctrl+RightArrow" -Function ForwardWord
+
 # Use menus for tab completion
 Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
 
