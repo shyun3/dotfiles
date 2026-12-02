@@ -15,12 +15,8 @@ notice = true
 type = "prompt"
 alignment = "left"
 
-# Note that spaces found at the start and end of templates below may actually
-# be U+2800. See the following for details:
-# https://ohmyposh.dev/docs/faq#windows-terminal-unexpected-space-between-segmentstext
-
 [[blocks.segments]]
-template = "⠀⠀"
+template = "  "
 foreground = "#100e23"
 powerline_symbol = ""
 background = "#ffe9aa"
@@ -28,7 +24,7 @@ type = "root"
 style = "powerline"
 
 [[blocks.segments]]
-template = "⠀{{ .Icon }}⠀"
+template = " {{ .Icon }} "
 foreground = "#100e23"
 powerline_symbol = ""
 background = "#ffffff"
@@ -36,7 +32,7 @@ type = "os"
 style = "powerline"
 
 [[blocks.segments]]
-template = "⠀{{ .Path }}⠀"
+template = " {{ .Path }} "
 foreground = "#100e23"
 powerline_symbol = ""
 background = "#91ddff"
@@ -48,7 +44,7 @@ folder_icon = ""
 style = "full"
 
 [[blocks.segments]]
-template = "⠀{{ .HEAD }}⠀"
+template = " {{ .HEAD }} "
 foreground = "#193549"
 powerline_symbol = ""
 background = "#95ffa4"
@@ -56,7 +52,7 @@ type = "git"
 style = "powerline"
 
 [[blocks.segments]]
-template = "⠀ {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }}⠀"
+template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} "
 foreground = "#100e23"
 powerline_symbol = ""
 background = "#906cff"
@@ -67,7 +63,7 @@ style = "powerline"
 cache_duration = "none"
 
 [[blocks.segments]]
-template = "⠀⠀"
+template = "  "
 foreground = "#ffffff"
 powerline_symbol = ""
 background = "#ff8080"
@@ -79,7 +75,7 @@ type = "prompt"
 alignment = "right"
 
 [[blocks.segments]]
-template = "⠀ {{ .FormattedMs }}⠀"
+template = "  {{ .FormattedMs }} "
 foreground = "#ffffff"
 powerline_symbol = ""
 background = "#8800dd"
@@ -92,7 +88,7 @@ style = "round"
 threshold = 1000
 
 [[blocks.segments]]
-template = "⠀  {{ .CurrentDate | date .Format }}⠀"
+template = "   {{ .CurrentDate | date .Format }} "
 foreground = "#fff"
 powerline_symbol = ""
 background = "#003543"
@@ -106,7 +102,7 @@ alignment = "left"
 newline = true
 
 [[blocks.segments]]
-template = "❯⠀"
+template = "❯ "
 foreground = "#007ACC"
 type = "text"
 style = "plain"
