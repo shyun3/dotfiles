@@ -52,6 +52,9 @@ background = "#95ffa4"
 type = "git"
 style = "powerline"
 
+[blocks.segments.options]
+commit_icon = "\uF417 "  # Same as default, but with space at end
+
 [[blocks.segments]]
 template = "  {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }} {{ end }}{{ .Full }}{{ end }} "
 foreground = "#100e23"
