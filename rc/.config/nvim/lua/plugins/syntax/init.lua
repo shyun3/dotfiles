@@ -26,6 +26,7 @@ return {
   },
 
   { "shyun3/vim-antidote", ft = "antidote" },
+  { "shyun3/vim-rune", ft = "rune" },
 
   { import = "plugins.syntax.4dgl" },
 }
