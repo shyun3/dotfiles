@@ -238,6 +238,14 @@ return {
         },
       },
 
+      previewers = {
+        bat = {
+          -- Same as default, but forced decorations due to `bat`, as of
+          -- v0.27.0, only showing style decorations when stdout is interactive
+          args = "--force-colorization --style=numbers,changes",
+        },
+      },
+
       oldfiles = {
         include_current_session = true,
         stat_file = false, -- Disabled for performance, see #1336
