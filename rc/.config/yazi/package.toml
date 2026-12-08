@@ -1,24 +1,24 @@
 [[plugin.deps]]
 use = "yazi-rs/plugins:types"
-rev = "5d5c480"
-hash = "9105494e98299f392aee95340066da9f"
+rev = "bebf713"
+hash = "d368d5a6a72657e1c0e7ee7340dcea8c"
 
 [[plugin.deps]]
 use = "shyun3/ratarmount-vfs"
-rev = "76e57f3"
-hash = "d4f0bbf0ba270334cd64d9c2503bfe9d"
+rev = "fd07696"
+hash = "b9d4afd16fcd1be9517f424b3bced5ce"
 
 [[plugin.deps]]
 use = "yazi-rs/plugins:full-border"
-rev = "5d5c480"
-hash = "7b625412411be411153886894d9acaf"
+rev = "bebf713"
+hash = "17ebde15c4349f90aedbc45984b98db2"
 
 [[plugin.deps]]
 use = "mikavilpas/easyjump.yazi:easyjump"
-rev = "eb89e99"
-hash = "b976709df0f6d3341736f053e87b2b8"
+rev = "0a0475d"
+hash = "e19be8be472a25e08c18c2bea938f400"
 
 [[flavor.deps]]
 use = "yazi-rs/flavors:catppuccin-mocha"
-rev = "0670801"
-hash = "7dfe41c9c3d9be76da8a844263d0bbed"
+rev = "38c08d8"
+hash = "57d33c9c6107017bf8afc8df186356c5"
