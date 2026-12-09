@@ -113,7 +113,7 @@ return {
   { "tpope/vim-repeat", event = "VeryLazy" },
 
   {
-    "tpope/vim-unimpaired",
+    LazyDep("vim-unimpaired"),
     event = "VeryLazy",
 
     init = function()
@@ -124,12 +124,6 @@ return {
       vim.g.nremap = { ["[n"] = "", ["]n"] = "" }
       vim.g.xremap = { ["[n"] = "", ["]n"] = "" }
       vim.g.oremap = { ["[n"] = "", ["]n"] = "" }
-    end,
-
-    config = function()
-      -- Doesn't interact well with which-key
-      vim.keymap.del("n", "yo")
-      vim.keymap.del("n", "yo<Esc>")
     end,
 
     keys = {

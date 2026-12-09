@@ -14,6 +14,17 @@ return {
   },
 
   {
+    LazyDep("vim-unimpaired"),
+    optional = true,
+
+    config = function()
+      -- Doesn't interact well with which-key
+      vim.keymap.del("n", "yo")
+      vim.keymap.del("n", "yo<Esc>")
+    end,
+  },
+
+  {
     LazyDep("which-key"),
     event = "VeryLazy",
 

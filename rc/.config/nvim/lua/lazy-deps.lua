@@ -6,6 +6,7 @@ local deps = {
   -- Vim plugins
   ["vim-endwise"] = "tpope/vim-endwise",
   ["vim-textobj-user"] = "kana/vim-textobj-user",
+  ["vim-unimpaired"] = "tpope/vim-unimpaired",
 
   -- Lua modules
   ["blink.cmp"] = "saghen/blink.cmp",
