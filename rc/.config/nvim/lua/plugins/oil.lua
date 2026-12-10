@@ -91,6 +91,8 @@ return {
       -- See dotfiles#30
       on_create = function()
         local ok = vim.iter(vim.api.nvim_list_bufs()):find(function(bufnr)
+          ---@cast bufnr integer nvim 0.13 annotates this as type V1
+
           -- Buffer must be listed for this workaround. Oil buffers seem to
           -- be unlisted, so this check also filters those out.
           return vim.api.nvim_buf_is_valid(bufnr) and vim.bo[bufnr].buflisted
@@ -114,6 +116,9 @@ return {
       -- opening a folder directly as a CLI argument
       vim.g.loaded_netrw = 1
       vim.g.loaded_netrwPlugin = 1
+
+      -- Disable the `dir` plugin, otherwise Oil buffers will be 'readonly'
+      vim.g.loaded_nvim_dir_plugin = 1
     end,
 
     config = function(_, opts)

@@ -103,9 +103,10 @@ return {
             -- with filetype if the file is loaded as a buf in nvim
             if not devicon then
               ---@type integer?
-              local buf = vim.iter(vim.api.nvim_list_bufs()):find(
-                function(buf) return vim.api.nvim_buf_get_name(buf) == path end
-              )
+              local buf = vim.iter(vim.api.nvim_list_bufs()):find(function(buf)
+                ---@cast buf integer nvim 0.13 annotates this as type V1
+                return vim.api.nvim_buf_get_name(buf) == path
+              end)
               if buf then
                 local filetype =
                   vim.api.nvim_get_option_value("filetype", { buf = buf })
