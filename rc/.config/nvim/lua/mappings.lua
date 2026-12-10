@@ -99,3 +99,30 @@ vim.keymap.set("n", "<Leader>gd", function()
   })
   vim.cmd("botright copen")
 end, { desc = "Buffer diagnostics" })
+
+-- Repeat
+
+-- Derived from `:h motion-repeat`
+local last ---@type vim.event.cmdatom.data?
+vim.api.nvim_create_autocmd("CmdAtom", {
+  callback = function(ev)
+    -- Skip edits, and the repeat motion mapping itself.
+    local motion = ev.data.moved or ev.match == "motion"
+    if motion and not (ev.data.changed or ev.data.lhs == "<C-.>") then
+      last = ev.data
+    end
+  end,
+})
+vim.keymap.set("n", "<C-.>", function()
+  -- CmdAtom is deferred; schedule the replay, in case the mapping follows a
+  -- motion.
+  vim.schedule(function()
+    if last then
+      vim.api.nvim_feedkeys(
+        last.keys or last.lhs,
+        last.keys and "n" or "m",
+        false
+      )
+    end
+  end)
+end, { desc = "Repeat last motion" })
