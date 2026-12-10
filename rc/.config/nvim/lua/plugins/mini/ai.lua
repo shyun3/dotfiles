@@ -61,7 +61,6 @@ local custom_key_descs = {
   F = "Treesitter: Function",
   S = "Treesitter: String",
   [";"] = "Treesitter: Block",
-  g = "Whole buffer",
   i = "Indent level",
   L = "Line",
 }
@@ -145,16 +144,12 @@ return {
           S = spec_treesitter({ a = "@string.outer", i = "@string.inner" }),
           [";"] = spec_treesitter({ a = "@block.outer", i = "@block.inner" }),
 
-          -- Whole buffer
-          g = function(ai_type)
-            return vim.tbl_extend(
-              "error",
-              gen_ai_spec.buffer()(ai_type),
-              { vis_mode = "V" } -- Force linewise
-            )
-          end,
-
           i = gen_ai_spec.indent(),
+
+          -- Unlike `v_il` which only selects the current line without leading
+          -- or trailing whitespace, this selects the whole line or the rest of
+          -- the line after initial indent for the "a" and "i" text objects
+          -- respectively
           L = gen_ai_spec.line(),
         },
       }

@@ -114,6 +114,8 @@ return {
         },
         { "[%", mode = { "o", "x" }, desc = "Previous unmatched group" },
         { "]%", mode = { "o", "x" }, desc = "Next unmatched group" },
+        { "il", mode = { "o", "x" }, desc = "Inner line" },
+        { "al", mode = { "o", "x" }, desc = "All lines" },
 
         -- Select mode
         { "<C-g>", mode = "s", desc = "Visual mode" },
