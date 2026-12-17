@@ -91,14 +91,23 @@ end, { desc = "Undo changes in all modified buffers" })
 -- Diagnostics
 vim.keymap.set("n", "<Leader>gd", function()
   local diag = vim.diagnostic.get(0)
-  local qf = vim.diagnostic.toqflist(diag)
   vim.fn.setqflist({}, " ", {
-    items = qf,
+    items = vim.diagnostic.toqflist(diag),
     title = "Buffer Diagnostics",
     nr = "$",
   })
   vim.cmd("botright copen")
 end, { desc = "Buffer diagnostics" })
+
+vim.keymap.set("n", "<Leader>gD", function()
+  local diag = vim.diagnostic.get()
+  vim.fn.setqflist({}, " ", {
+    items = vim.diagnostic.toqflist(diag),
+    title = "All Diagnostics",
+    nr = "$",
+  })
+  vim.cmd("botright copen")
+end, { desc = "All diagnostics" })
 
 -- Repeat
 
