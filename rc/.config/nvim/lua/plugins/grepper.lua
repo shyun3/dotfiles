@@ -53,6 +53,7 @@ return {
           -- Although ripgrep has a sort option, it reduces performance
           require("util").sort_qf_list(curr_qf.items)
 
+          ---@diagnostic disable-next-line: param-type-mismatch
           vim.fn.setqflist({}, "r", curr_qf)
 
           vim.cmd("botright copen")
