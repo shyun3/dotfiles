@@ -31,7 +31,7 @@ local function pop_quickfix(result)
 
   local qf_list = {}
   for uri, edits in pairs(changes) do
-    local buf_id = vim.uri_to_bufnr(uri)
+    local buf_id = vim.uri.to_buf(uri)
     for _, edit in ipairs(edits) do
       local range = edit.range
       local row = range.start.line
