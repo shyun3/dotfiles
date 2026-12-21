@@ -18,7 +18,9 @@ mise.local.lock
 .conform.*
 .gutentags*
 .gutctags
-.nvim.lua   # nvim-config-local
 .projections.json
+
+## nvim-config-local
+.nvim.lua
 
 # vim: ft=gitignore
