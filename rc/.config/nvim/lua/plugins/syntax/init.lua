@@ -7,6 +7,7 @@ return {
     init = function()
       vim.g.polyglot_disabled = {
         "autoindent", -- Can lead to slow buffer enter
+        "gitignore", -- Incorrectly highlights inline comments
         "ftdetect", -- Use filetype.lua
         "sensible", -- Do not update vim settings
 

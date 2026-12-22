@@ -17,7 +17,6 @@ return {
         diff = true,
         editorconfig = true,
         git_config = true,
-        gitignore = true,
         json = true,
         lua = true,
         markdown = true,
