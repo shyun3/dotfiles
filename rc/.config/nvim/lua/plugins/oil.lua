@@ -55,7 +55,7 @@ return {
             oil = function(buf_id)
               local raw_buf_name = vim.api.nvim_buf_get_name(buf_id)
               local path = vim.fn.fnamemodify(
-                require("util.path").normalize(raw_buf_name),
+                require("my_util.path").normalize(raw_buf_name),
                 ":~"
               )
 
@@ -124,7 +124,7 @@ return {
     config = function(_, opts)
       require("oil").setup(opts)
 
-      require("util.path").register_normalizer(
+      require("my_util.path").register_normalizer(
         function(path)
           return vim.startswith(path, OIL_PATH_PREFIX)
             and string.sub(path, #OIL_PATH_PREFIX + 1, -1)

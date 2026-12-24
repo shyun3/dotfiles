@@ -51,7 +51,7 @@ return {
           local curr_qf = vim.fn.getqflist({ items = 0, title = 0 })
 
           -- Although ripgrep has a sort option, it reduces performance
-          require("util").sort_qf_list(curr_qf.items)
+          require("my_util").sort_qf_list(curr_qf.items)
 
           ---@diagnostic disable-next-line: param-type-mismatch
           vim.fn.setqflist({}, "r", curr_qf)
@@ -66,7 +66,7 @@ return {
         "<Leader><Leader>",
 
         function()
-          require("util").go_to_editable_window()
+          require("my_util").go_to_editable_window()
           vim.cmd("Grepper")
         end,
 

@@ -1,4 +1,4 @@
-local util = require("util")
+local util = require("my_util")
 
 -- Beware not to share an options table across different picker calls, see
 -- issue fzf-lua#2612
@@ -336,7 +336,7 @@ return {
           util.go_to_editable_window()
 
           require("fzf-lua").files({
-            cwd = require("util.path").normalize(vim.fn.expand("%:p:h")),
+            cwd = require("my_util.path").normalize(vim.fn.expand("%:p:h")),
             fd_opts = FD_OPTS_FILES,
           })
         end,
@@ -367,7 +367,7 @@ return {
         "<A-h>",
 
         function()
-          require("util").go_to_editable_window()
+          require("my_util").go_to_editable_window()
           require("fzf-lua").tags()
         end,
 

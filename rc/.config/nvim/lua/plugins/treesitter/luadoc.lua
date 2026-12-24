@@ -14,7 +14,7 @@ return {
 
     opts = {
       _my_custom_highlights = {
-        luadoc = require("util.hl").make_dim_ts_hls("luadoc", {
+        luadoc = require("my_util.hl").make_dim_ts_hls("luadoc", {
           "@keyword",
           "@keyword.import",
           "@keyword.coroutine",

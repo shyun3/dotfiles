@@ -41,7 +41,7 @@ local function make_dim_hl(ref_name)
   local ref_hl = vim.api.nvim_get_hl(0, { name = ref_name, link = false })
   assert(ref_hl.fg, "Expected foreground color")
 
-  local hl = require("util.hl")
+  local hl = require("my_util.hl")
   local hex_fg = hl.to_color_hex_str(ref_hl.fg)
   local dim_fg = require("catppuccin.utils.colors").darken(hex_fg, 0.8)
   ref_hl.fg = hl.from_color_hex_str(dim_fg)

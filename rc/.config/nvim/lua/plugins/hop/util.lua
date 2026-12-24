@@ -41,7 +41,7 @@ function M.hintTill1()
 
   local c = hop.get_input_pattern("Hop 1 char: ", 1)
   if not c then
-    require("util").reset_forced_motion()
+    require("my_util").reset_forced_motion()
     return
   end
 

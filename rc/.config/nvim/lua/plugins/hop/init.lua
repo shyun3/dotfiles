@@ -245,7 +245,7 @@ return {
       ---@diagnostic disable-next-line:duplicate-set-field
       hop.hint_with_callback = function(...)
         orig_hint_with_callback(...)
-        if not hopped then require("util").reset_forced_motion() end
+        if not hopped then require("my_util").reset_forced_motion() end
         hopped = false
       end
 

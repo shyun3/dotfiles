@@ -26,7 +26,7 @@ end
 ---
 ---@param result table WorkspaceEdit
 local function pop_quickfix(result)
-  local changes = require("util.lsp").parse_workspace_edit(result)
+  local changes = require("my_util.lsp").parse_workspace_edit(result)
   notify_renames(changes)
 
   local qf_list = {}
@@ -46,7 +46,7 @@ local function pop_quickfix(result)
 
   if #qf_list == 0 then return end
 
-  require("util").sort_qf_list(qf_list)
+  require("my_util").sort_qf_list(qf_list)
   vim.fn.setqflist({}, " ", {
     title = "LSP Renames",
     items = qf_list,
@@ -131,7 +131,7 @@ return {
 
       {
         "grn",
-        function() require("util.lsp").rename(pop_quickfix) end,
+        function() require("my_util.lsp").rename(pop_quickfix) end,
         desc = "Rename",
       },
     },

@@ -58,7 +58,7 @@ vim.api.nvim_create_autocmd("InsertEnter", {
     end
 
     local tw = vim.bo[bufnr].textwidth
-    local cc = tw == 0 and require("util").column_limit or tw + 1
+    local cc = tw == 0 and require("my_util").column_limit or tw + 1
     vim.wo.colorcolumn = tostring(cc)
   end,
 })

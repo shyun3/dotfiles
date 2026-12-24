@@ -14,7 +14,7 @@ return {
 
     opts = {
       _my_custom_highlights = {
-        doxygen = require("util.hl").make_dim_ts_hls("doxygen", {
+        doxygen = require("my_util.hl").make_dim_ts_hls("doxygen", {
           "@keyword",
           "@variable.parameter",
           "@tag",
