@@ -59,12 +59,6 @@ Clone the repo:
 git clone git@github.com:shyun3/dotfiles.git ~/.config/mise
 ```
 
-If using WSL, specify the machine environment by creating `miserc.local.toml`
-in the repo root with the following contents:
-```toml
-env = ["wsl"]
-```
-
 Bootstrap `mise`:
 ```sh
 mise bootstrap --yes --update
