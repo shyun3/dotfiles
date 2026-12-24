@@ -38,8 +38,11 @@ return {
 
     opts = {
       library = {
-        -- Load luvit types when the `vim.uv` word is found
-        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
+        -- Load nvim-lspconfig's generated types for `lspconfig.settings.*` annotations.
+        {
+          path = "nvim-lspconfig/lua/lspconfig/types/lsp",
+          words = { "lspconfig%.settings%." },
+        },
       },
     },
   },
